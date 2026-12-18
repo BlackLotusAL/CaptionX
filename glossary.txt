@@ -1,0 +1,37 @@
+# CaptionX AI Engineering Glossary (AI Engineer 频道专用术语表)
+# 格式：英文原词 => 建议中文译法 / 处理原则（留空或写“保留英文”表示在中文译文中直接保留英文）
+
+Agent => Agent（或 智能体，技术语境优先保留 Agent）
+Subagent => Subagent / 子智能体
+Multi-agent => 多智能体 / Multi-agent
+Harness => Harness（智能体运行框架/调度壳，首次可注“调度框架”，日常保留英文或译为运行框架）
+Eval / Evals => Eval / 评测
+Context Engineering => 上下文工程
+Prompt Engineering => 提示词工程
+Tool Calling / Function Calling => 工具调用
+MCP (Model Context Protocol) => MCP
+RAG => RAG（检索增强生成）
+Token / Tokens => Token
+Inference => 推理
+Reasoning => 推理（思维链/逻辑推理）
+Fine-tuning => 微调
+RLHF / RL => 强化学习 / RL
+Hallucination => 幻觉
+Benchmark => 基准测试
+LLM => 大模型 / LLM
+Vibe Coding => Vibe Coding（氛围编程）
+Codebase => 代码库
+Transcript => 转录稿 / 对话记录
+Compaction => 上下文压缩
+Poisoned Memory => 记忆污染
+Dreaming => 后台“做梦”整理（Dreaming 机制，指离线整理记忆）
+Formalization / Formalize => 形式化 / 形式化证明
+Fermat's Last Theorem => 费马大定理
+Lean => Lean（形式化定理证明语言，保留英文）
+Anthropic => Anthropic（保留英文）
+Claude => Claude（保留英文）
+Claude Code => Claude Code（保留英文）
+Git => Git（保留英文）
+SQL => SQL（保留英文）
+Markdown => Markdown（保留英文）
+Wiki => Wiki / 知识库

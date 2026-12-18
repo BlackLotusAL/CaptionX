@@ -1,0 +1,94 @@
+# CaptionX 配置文件 (Phase 2)
+# 如需覆盖本机隐私或自定义配置，可新建 config.local.yaml（已被 .gitignore 忽略）
+
+channels:
+  - name: "AI Engineer"
+    handle: "@aiDotEngineer"
+    channel_id: "UCLKPca3kwwd-B59HNr-_lvA"
+    enabled: true
+
+filters:
+  skip_live: true           # 跳过正在直播或即将开始的直播
+  min_duration_sec: 120     # 跳过 Shorts / 预告短片（< 2 分钟）
+  max_duration_sec: 7200    # 跳过超长峰会整场录像（> 2 小时，记录为 skipped_too_long）
+
+download:
+  max_height: 1080
+  prefer_premium: true      # 优先拉取 1080p60 Premium / 高码率流（如 VP9 617）
+  cookies_file: "cookies.txt"  # 方式 B：隐私窗口导出的 Netscape 格式 YouTube Premium Cookies
+  fetch_youtube_subtitles: false  # 默认关闭（RTX 3070 本地 ASR 仅 36s 且避免字幕接口 429）
+  enable_remote_ejs: true   # 传递 --remote-components ejs:github 完整解锁所有高码率格式
+
+asr:
+  engine: "whisper"         # whisper | youtube
+  whisper_model: "large-v3-turbo"
+  device: "cuda"
+  compute_type: "float16"
+  language: "en"
+  max_chars: 70
+  max_duration: 5.2
+  pause_threshold: 0.65
+
+translation:
+  backend: "agy"            # agy (Antigravity CLI / Google Ultra) | gemini
+  model: null               # 留空使用 CLI 默认模型
+  chunk_size: 45
+  context_window: 4
+  timeout_sec: 240
+  retries: 3
+
+subtitle_style:
+  zh_font: "Microsoft YaHei"
+  zh_size: 52
+  zh_color: "&H00FFFFFF"
+  en_font: "Segoe UI"
+  en_size: 32
+  en_color: "&H00E8E8E8"
+  box_color: "&H1A000000"   # ~90% 不透明深色底框，压住底部讲者横幅与白底 PPT
+  zh_outline: 10
+  en_outline: 8
+  margin_lr: 80
+  margin_v: 26
+
+netflix:
+  enabled: true
+  min_duration: 0.833       # Netflix 最小显示时长（5/6 秒）
+  max_duration: 7.0         # Netflix 最大显示时长（7 秒）
+  min_gap: 0.05             # 相邻字幕最小间隔（50ms，约 3 帧 @60fps）
+  chain_gap_max: 0.45       # 自动桥接 50-450ms 的高频闪烁空隙
+  max_lead_out: 0.70        # 快语速/短句向后借用静默时长，降低阅读速度 CPS
+  max_lead_in: 0.08         # 极短句向前微借 80ms
+  target_zh_cps: 12.0       # 中文目标阅读速度（视觉字/秒）
+  hard_zh_cps: 15.0         # 中文高语速告警阈值
+  target_en_cps: 20.0       # 英文目标阅读速度（字符/秒）
+  max_zh_visual_len: 24.0   # 中文单行视觉字宽上限
+  max_en_chars: 76          # 英文单行字符上限
+  strip_trailing_zh_punc: true  # Netflix 简体中文规范：去除行尾句号/逗号
+
+qa:
+  max_missing_zh_ratio: 0.05
+  max_zh_chars_warn: 30
+  max_en_chars_warn: 80
+
+render:
+  default_mode: "soft"      # 日常自看默认秒出无损 MKV；发 B 站时用 `captionx render <id> --mode hard`
+  use_nvenc: true           # 自动级联 h264_nvenc -> h264_mf -> libx264
+  cq: 20
+  preset: "p5"
+
+paths:
+  work_dir: "work"
+  output_dir: "output"
+  db_path: "data/captionx.db"
+  glossary_path: "glossary.txt"
+
+notify:
+  enabled: true
+  windows_toast: true       # Windows 桌面完成/失败弹窗通知
+  webhook_url: ""           # 可选：飞书 / 企微 / Discord 机器人 Webhook（建议填在 config.local.yaml）
+
+schedule:
+  interval_hours: 6         # 定时巡检间隔（小时）
+  max_videos_per_run: 2     # 单次自动巡检最多处理的视频数
+  max_retries: 3            # 单视频失败自动重试上限
+

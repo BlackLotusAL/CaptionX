@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CaptionX media, secrets, state & runtime artifacts
+work/
+output/
+data/
+logs/
+cookies.txt
+*.cookies.txt
+config.local.yaml
+*.db
+*.sqlite
+*.sqlite3
+*.mp4
+*.mkv
+*.webm
+*.m4a
+*.wav
+*.mp3
+*.part
+*.ytdl
+
+

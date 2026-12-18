@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "captionx"
+version = "0.2.0"
+description = "Automated bilingual subtitling pipeline for technical YouTube channels"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "yt-dlp",
+    "faster-whisper",
+    "pysubs2",
+    "pyyaml",
+    "requests",
+    "json-repair",
+    "python-dotenv",
+    "pillow",
+]
+
+[project.scripts]
+captionx = "captionx.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["captionx*"]
